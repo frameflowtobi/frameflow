@@ -1,18 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>FrameFlow AI Studio</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 :root {
-  --bg: #101329;
   --panel: #1b1d35;
   --field: #111329;
   --border: #373957;
@@ -27,7 +24,7 @@ body {
   padding: 24px;
   font-family: Arial, sans-serif;
   color: var(--text);
-  background: linear-gradient(135deg, #101329, #25133d);
+  background: linear-gradient(135deg,#101329,#25133d);
 }
 
 .container {
@@ -36,22 +33,13 @@ body {
   margin: auto;
 }
 
-header {
-  margin-bottom: 28px;
-}
-
-header h1 {
-  font-size: clamp(28px, 4vw, 38px);
-  margin-bottom: 8px;
-}
-
-header p {
-  color: var(--muted);
-}
+header { margin-bottom: 28px; }
+header h1 { font-size: clamp(28px,4vw,38px); margin-bottom: 8px; }
+header p { color: var(--muted); }
 
 .workspace {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2,minmax(0,1fr));
   gap: 22px;
   align-items: start;
 }
@@ -65,11 +53,7 @@ header p {
   margin-bottom: 20px;
 }
 
-h2 {
-  font-size: 19px;
-  margin-top: 0;
-  margin-bottom: 18px;
-}
+h2 { font-size: 19px; margin: 0 0 18px; }
 
 label {
   display: block;
@@ -79,7 +63,7 @@ label {
 
 .drop {
   width: 100%;
-  min-height: 230px;
+  min-height: 180px;
   border: 2px dashed #7774e8;
   border-radius: 14px;
   background: #242643;
@@ -105,7 +89,6 @@ label {
 }
 
 #imagePreview {
-  display: block;
   max-width: 100%;
   max-height: 280px;
   object-fit: contain;
@@ -119,9 +102,7 @@ label {
   margin-top: 7px;
 }
 
-textarea,
-select,
-input[type="password"] {
+textarea, select, input[type="password"] {
   width: 100%;
   padding: 14px;
   color: white;
@@ -138,15 +119,11 @@ textarea {
   line-height: 1.5;
 }
 
-textarea:focus,
-select:focus,
-input:focus {
+textarea:focus, select:focus, input:focus {
   border-color: var(--purple);
 }
 
-select {
-  cursor: pointer;
-}
+select { cursor: pointer; }
 
 .small-note {
   color: var(--muted);
@@ -160,7 +137,7 @@ button {
   margin-top: 20px;
   border: none;
   border-radius: 11px;
-  background: linear-gradient(90deg, #7065ee, #a34ee8);
+  background: linear-gradient(90deg,#7065ee,#a34ee8);
   color: white;
   font-size: 16px;
   font-weight: bold;
@@ -168,7 +145,7 @@ button {
 }
 
 button:disabled {
-  opacity: 0.55;
+  opacity: .55;
   cursor: not-allowed;
 }
 
@@ -183,7 +160,7 @@ button:disabled {
 }
 
 .preview {
-  min-height: 400px;
+  min-height: 300px;
   background: #111329;
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -198,7 +175,6 @@ button:disabled {
 }
 
 .preview video {
-  display: block;
   width: 100%;
   max-height: 650px;
   background: black;
@@ -209,7 +185,7 @@ button:disabled {
 .preview video.portrait {
   width: auto;
   max-width: 100%;
-  height: min(650px, 75vh);
+  height: min(650px,75vh);
   aspect-ratio: 9 / 16;
 }
 
@@ -223,6 +199,28 @@ button:disabled {
   font-weight: bold;
 }
 
+#referencePreview {
+  display: none;
+  width: 100%;
+  max-height: 420px;
+  background: #000;
+  border-radius: 12px;
+  margin-top: 14px;
+}
+
+#referenceFrames {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(110px,1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+#referenceFrames img {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+}
+
 footer {
   text-align: center;
   color: #9292ad;
@@ -230,70 +228,45 @@ footer {
   font-size: 13px;
 }
 
-@media (max-width: 850px) {
-  body {
-    padding: 16px 12px;
-  }
-
-  .workspace {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  header {
-    text-align: center;
-  }
-
-  .panel {
-    padding: 17px;
-  }
-
-  .preview {
-    min-height: 250px;
-  }
-
-  .preview video.portrait {
-    height: min(550px, 65vh);
-  }
+@media(max-width:850px) {
+  body { padding: 16px 12px; }
+  .workspace { grid-template-columns: 1fr; gap: 0; }
+  header { text-align: center; }
+  .panel { padding: 17px; }
+  .preview { min-height: 250px; }
+  .preview video.portrait { height: min(550px,65vh); }
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
 <header>
   <h1>🎬 FrameFlow AI</h1>
-  <p>Turn your images into animated videos with AI.</p>
+  <p>Turn images and reference videos into animated creations.</p>
 </header>
 
 <div class="workspace">
 
-<section class="panel">
+<!-- EXISTING IMAGE GENERATOR -->
 
+<section class="panel">
 <h2>1. Upload your image</h2>
 
 <label class="drop" for="imageInput" id="drop">
-
   <span id="uploadHint">
     <strong>📸 Tap here to upload an image</strong>
     <span class="muted">JPG, PNG or WebP</span>
     <span class="muted">Drag and drop supported</span>
   </span>
-
   <img id="imagePreview" alt="Image preview" hidden>
-
 </label>
 
-<input
-  id="imageInput"
-  type="file"
-  accept="image/png,image/jpeg,image/webp"
->
+<input id="imageInput" type="file"
+accept="image/png,image/jpeg,image/webp">
 
 <label for="aspectRatio">2. Video format</label>
-
 <select id="aspectRatio">
   <option value="portrait">9:16 - Reels / Shorts</option>
   <option value="landscape">16:9 - YouTube</option>
@@ -302,73 +275,92 @@ footer {
 <p class="small-note">
   Portrait mode prepares a vertical reference image.
   Landscape mode prepares a horizontal reference image.
-  The final dimensions depend on the AI model.
 </p>
 
 <label for="prompt">3. Describe your animation</label>
-
-<textarea
-  id="prompt"
-  placeholder="Example: The cartoon boy blinks, raises his eyebrows and turns his head toward his friend. Keep the original illustration unchanged."
-></textarea>
+<textarea id="prompt"
+placeholder="Example: The cartoon boy blinks, raises his eyebrows and turns his head toward his friend. Keep the original illustration unchanged."></textarea>
 
 <label for="duration">4. Video duration</label>
-
 <select id="duration">
   <option value="3.5">3.5 seconds</option>
   <option value="5" selected>5 seconds</option>
 </select>
 
 <label for="hfToken">5. Hugging Face token</label>
-
-<input
-  id="hfToken"
-  type="password"
-  placeholder="Paste your hf_ token here"
-  autocomplete="off"
->
+<input id="hfToken" type="password"
+placeholder="Paste your hf_ token here"
+autocomplete="off">
 
 <p class="small-note">
-  Optional authentication. Browser token entry is suitable
-  only for private testing, not a public production website.
-  Never share your token.
+  Optional authentication. Never share your token.
+  Browser token entry is for private testing only.
 </p>
 
-<button id="generate">
-  ✨ Generate Video
-</button>
+<button id="generate">✨ Generate Video</button>
 
 <div class="status" id="status" role="status">
   Ready! Upload an image to begin.
 </div>
-
 </section>
 
+<!-- GENERATED VIDEO PREVIEW -->
+
 <section class="panel">
-
 <h2>6. Your video preview</h2>
-
 <div class="preview" id="preview">
-
   <div>
     <div style="font-size:42px;">🎬</div>
     Your generated video will appear here.
   </div>
+</div>
+</section>
 
+<!-- NEW REFERENCE VIDEO TOOL -->
+
+<section class="panel" style="grid-column:1/-1;">
+<h2>🎞️ Reference Video Recreator</h2>
+
+<p class="small-note">
+  Upload an animation you want to recreate.
+  Preview it and extract sample frames to study its scenes.
+</p>
+
+<label class="drop" for="referenceVideoInput">
+  <span>
+    <strong>🎥 Tap to upload your reference video</strong>
+    <span class="muted">MP4, WebM or MOV · Maximum 100 MB</span>
+  </span>
+</label>
+
+<input id="referenceVideoInput" type="file"
+accept="video/mp4,video/webm,video/quicktime" hidden>
+
+<div id="referenceInfo" class="status" aria-live="polite">
+  No reference video selected.
 </div>
 
+<video id="referencePreview" controls playsinline></video>
+
+<button id="extractFrames" type="button" disabled>
+  Extract sample frames
+</button>
+
+<div id="referenceFrames"></div>
+
+<p class="small-note">
+  Stage 1: Local video preview and sample-frame extraction.
+  AI scene analysis, character recreation and video generation
+  are not connected yet. We will build those in the next stage.
+</p>
 </section>
 
 </div>
 
-<footer>
-  FrameFlow AI Video Studio © 2026
-</footer>
-
+<footer>FrameFlow AI Video Studio © 2026</footer>
 </div>
 
 <script type="module">
-
 import {
   Client,
   handle_file
@@ -383,49 +375,38 @@ const preview = document.getElementById("preview");
 const generate = document.getElementById("generate");
 
 let imageUrl = null;
-let videoObjectUrl = null;
 
 function showStatus(message) {
   status.textContent = message;
 }
 
-// Prepare image for selected video format
+// PREPARE IMAGE
 
 async function prepareImage(file, format) {
-
   const bitmap = await createImageBitmap(file);
 
   const dimensions = {
-    portrait: [480, 832],
-    landscape: [832, 480]
+    portrait: [480,832],
+    landscape: [832,480]
   };
 
-  const [targetWidth, targetHeight] =
+  const [targetWidth,targetHeight] =
     dimensions[format] || dimensions.portrait;
 
   const targetRatio = targetWidth / targetHeight;
 
-  let sx = 0;
-  let sy = 0;
-  let sw = bitmap.width;
-  let sh = bitmap.height;
-
-  // Center crop without stretching
+  let sx = 0, sy = 0;
+  let sw = bitmap.width, sh = bitmap.height;
 
   if (bitmap.width / bitmap.height > targetRatio) {
-
     sw = bitmap.height * targetRatio;
     sx = (bitmap.width - sw) / 2;
-
   } else {
-
     sh = bitmap.width / targetRatio;
     sy = (bitmap.height - sh) / 2;
-
   }
 
   const canvas = document.createElement("canvas");
-
   canvas.width = targetWidth;
   canvas.height = targetHeight;
 
@@ -437,44 +418,30 @@ async function prepareImage(file, format) {
   }
 
   ctx.drawImage(
-    bitmap,
-    sx,
-    sy,
-    sw,
-    sh,
-    0,
-    0,
-    targetWidth,
-    targetHeight
+    bitmap,sx,sy,sw,sh,
+    0,0,targetWidth,targetHeight
   );
 
   bitmap.close();
 
   const blob = await new Promise(resolve => {
-    canvas.toBlob(resolve, "image/png");
+    canvas.toBlob(resolve,"image/png");
   });
 
-  if (!blob) {
-    throw new Error("Could not prepare your image.");
-  }
+  if (!blob) throw new Error("Could not prepare your image.");
 
-  return new File(
-    [blob],
-    "frameflow-prepared.png",
-    { type: "image/png" }
-  );
+  return new File([blob],"frameflow-prepared.png",{
+    type:"image/png"
+  });
 }
 
-// Image upload
+// IMAGE UPLOAD
 
 function selectImage(file) {
-
   if (!file) return;
 
   const allowedTypes = [
-    "image/png",
-    "image/jpeg",
-    "image/webp"
+    "image/png","image/jpeg","image/webp"
   ];
 
   if (!allowedTypes.includes(file.type)) {
@@ -489,12 +456,9 @@ function selectImage(file) {
     return;
   }
 
-  if (imageUrl) {
-    URL.revokeObjectURL(imageUrl);
-  }
+  if (imageUrl) URL.revokeObjectURL(imageUrl);
 
   imageUrl = URL.createObjectURL(file);
-
   img.src = imageUrl;
   img.hidden = false;
   hint.hidden = true;
@@ -502,51 +466,46 @@ function selectImage(file) {
   showStatus("✅ Image uploaded successfully!");
 }
 
-input.addEventListener("change", () => {
+input.addEventListener("change",() => {
   selectImage(input.files?.[0]);
 });
 
-// Drag and drop
+// IMAGE DRAG AND DROP
 
-drop.addEventListener("dragover", event => {
+drop.addEventListener("dragover",event => {
   event.preventDefault();
   drop.classList.add("dragging");
 });
 
-drop.addEventListener("dragleave", () => {
+drop.addEventListener("dragleave",() => {
   drop.classList.remove("dragging");
 });
 
-drop.addEventListener("drop", event => {
-
+drop.addEventListener("drop",event => {
   event.preventDefault();
   drop.classList.remove("dragging");
 
   const file = event.dataTransfer.files?.[0];
-
   if (!file) return;
 
   try {
     const transfer = new DataTransfer();
     transfer.items.add(file);
     input.files = transfer.files;
-  } catch (error) {
+  } catch(error) {
     console.warn(error);
   }
 
   selectImage(file);
-
 });
 
-// Video generation
+// IMAGE TO VIDEO GENERATION
 
-generate.addEventListener("click", async () => {
-
+generate.addEventListener("click",async () => {
   const file = input.files?.[0];
 
   const prompt = document
-    .getElementById("prompt")
-    .value.trim();
+    .getElementById("prompt").value.trim();
 
   const duration = Number(
     document.getElementById("duration").value
@@ -570,49 +529,33 @@ generate.addEventListener("click", async () => {
 
   generate.disabled = true;
   generate.textContent = "Generating...";
-
-  preview.textContent =
-    "Preparing your animation...";
+  preview.textContent = "Preparing your animation...";
 
   try {
-
     showStatus("Preparing image for " + format + " format...");
 
-    const preparedImage = await prepareImage(file, format);
+    const preparedImage = await prepareImage(file,format);
 
     showStatus("Connecting to Hugging Face...");
 
-    const space =
-      "zerogpu-aoti/wan2-2-fp8da-aoti-faster";
+    const space = "zerogpu-aoti/wan2-2-fp8da-aoti-faster";
 
     const app = hfToken
-      ? await Client.connect(space, { token: hfToken })
+      ? await Client.connect(space,{token:hfToken})
       : await Client.connect(space);
 
     showStatus("Uploading image. Waiting for GPU...");
 
-    // Keep the existing Wan 2.2 API argument order.
-
-    const result = await app.predict("/generate_video", [
-
+    const result = await app.predict("/generate_video",[
       handle_file(preparedImage),
-
       prompt,
-
       4,
-
       "色调艳丽, 过曝, 静态, 细节模糊不清, 字幕, 风格, 作品, 画作, 画面, 静止, 整体发灰, 最差质量, 低质量, JPEG压缩残留, 丑陋的, 残缺的, 多余的手指, 画得不好的手部, 画得不好的脸部, 畸形的, 毁容的, 形态畸形的肢体, 手指融合, 静止不动的画面, 杂乱的背景, 三条腿, 背景人很多, 倒着走",
-
       duration,
-
       1,
-
       1,
-
       42,
-
       true
-
     ]);
 
     const videoData = result.data?.[0];
@@ -623,13 +566,10 @@ generate.addEventListener("click", async () => {
         : videoData?.url || videoData?.video;
 
     if (!videoUrl) {
-      throw new Error(
-        "The AI did not return a video URL."
-      );
+      throw new Error("The AI did not return a video URL.");
     }
 
     const video = document.createElement("video");
-
     video.src = videoUrl;
     video.controls = true;
     video.playsInline = true;
@@ -640,32 +580,26 @@ generate.addEventListener("click", async () => {
     }
 
     const download = document.createElement("a");
-
     download.href = videoUrl;
     download.download = "frameflow-video.mp4";
     download.className = "download";
     download.textContent = "⬇ Download Video";
 
-    preview.replaceChildren(video, download);
+    preview.replaceChildren(video,download);
 
-    video.addEventListener("loadedmetadata", () => {
-
+    video.addEventListener("loadedmetadata",() => {
       showStatus(
         "Video ready! Actual dimensions: " +
         video.videoWidth + " × " + video.videoHeight
       );
-
-    }, { once: true });
+    },{once:true});
 
     showStatus("🎉 Video generated successfully!");
 
-  } catch (error) {
-
+  } catch(error) {
     console.error(error);
 
-    const message =
-      error?.message || String(error);
-
+    const message = error?.message || String(error);
     const lower = message.toLowerCase();
 
     if (
@@ -673,39 +607,199 @@ generate.addEventListener("click", async () => {
       lower.includes("quota") ||
       lower.includes("limit")
     ) {
-
-      showStatus(
-        "Hugging Face GPU limit reached. Try again later."
-      );
-
+      showStatus("Hugging Face GPU limit reached. Try again later.");
     } else if (
       lower.includes("token") ||
       lower.includes("unauthorized")
     ) {
-
-      showStatus(
-        "Authentication failed. Check your Hugging Face token."
-      );
-
+      showStatus("Authentication failed. Check your Hugging Face token.");
     } else {
-
       showStatus("Generation failed: " + message);
-
     }
 
-    preview.textContent =
-      "Video generation failed. Please try again.";
+    preview.textContent = "Video generation failed. Please try again.";
 
   } finally {
-
     generate.disabled = false;
     generate.textContent = "✨ Generate Video";
+  }
+});
 
+// REFERENCE VIDEO UPLOAD
+
+const referenceInput =
+  document.getElementById("referenceVideoInput");
+
+const referencePreview =
+  document.getElementById("referencePreview");
+
+const referenceInfo =
+  document.getElementById("referenceInfo");
+
+const extractButton =
+  document.getElementById("extractFrames");
+
+const referenceFrames =
+  document.getElementById("referenceFrames");
+
+let referenceVideoUrl = null;
+
+referenceInput.addEventListener("change",() => {
+  const file = referenceInput.files?.[0];
+  if (!file) return;
+
+  const allowed = [
+    "video/mp4",
+    "video/webm",
+    "video/quicktime"
+  ];
+
+  if (!allowed.includes(file.type)) {
+    referenceInfo.textContent =
+      "Please choose an MP4, WebM or MOV video.";
+    referenceInput.value = "";
+    return;
   }
 
+  if (file.size > 100 * 1024 * 1024) {
+    referenceInfo.textContent =
+      "Video is too large. Maximum size is 100 MB.";
+    referenceInput.value = "";
+    return;
+  }
+
+  if (referenceVideoUrl) {
+    URL.revokeObjectURL(referenceVideoUrl);
+  }
+
+  referenceVideoUrl = URL.createObjectURL(file);
+
+  referencePreview.src = referenceVideoUrl;
+  referencePreview.style.display = "block";
+  referenceFrames.replaceChildren();
+
+  extractButton.disabled = true;
+
+  referencePreview.onloadedmetadata = () => {
+    const seconds = referencePreview.duration;
+
+    const durationText = Number.isFinite(seconds)
+      ? seconds.toFixed(1) + " sec"
+      : "Unknown duration";
+
+    referenceInfo.textContent =
+      file.name + " · " +
+      referencePreview.videoWidth + " × " +
+      referencePreview.videoHeight + " · " +
+      durationText + " · " +
+      (file.size / (1024 * 1024)).toFixed(1) + " MB";
+
+    extractButton.disabled = false;
+  };
+
+  referencePreview.onerror = () => {
+    referenceInfo.textContent =
+      "This video could not be opened by your browser.";
+    extractButton.disabled = true;
+  };
+});
+
+// EXTRACT SAMPLE FRAMES
+
+extractButton.addEventListener("click",async () => {
+  if (
+    !referencePreview.src ||
+    !Number.isFinite(referencePreview.duration)
+  ) return;
+
+  extractButton.disabled = true;
+  extractButton.textContent = "Extracting frames...";
+  referenceFrames.replaceChildren();
+
+  const duration = referencePreview.duration;
+  const count = Math.min(8,Math.max(3,Math.ceil(duration / 6)));
+
+  const times = Array.from({length:count},(_,i) =>
+    (duration * i / count) +
+    Math.min(0.15,duration / (count * 4))
+  );
+
+  try {
+    for (const time of times) {
+      await new Promise((resolve,reject) => {
+        const onSeeked = () => {
+          cleanup();
+          resolve();
+        };
+
+        const onError = () => {
+          cleanup();
+          reject(new Error("Could not read a video frame."));
+        };
+
+        const cleanup = () => {
+          referencePreview.removeEventListener("seeked",onSeeked);
+          referencePreview.removeEventListener("error",onError);
+        };
+
+        referencePreview.addEventListener("seeked",onSeeked,{once:true});
+        referencePreview.addEventListener("error",onError,{once:true});
+
+        referencePreview.currentTime = Math.min(
+          time,
+          Math.max(0,duration - 0.05)
+        );
+      });
+
+      const canvas = document.createElement("canvas");
+
+      canvas.width = 320;
+
+      canvas.height = Math.max(
+        1,
+        Math.round(
+          320 * referencePreview.videoHeight /
+          referencePreview.videoWidth
+        )
+      );
+
+      const ctx = canvas.getContext("2d");
+
+      ctx.drawImage(
+        referencePreview,
+        0,0,
+        canvas.width,
+        canvas.height
+      );
+
+      const tile = document.createElement("div");
+
+      const image = document.createElement("img");
+      image.src = canvas.toDataURL("image/jpeg",0.78);
+      image.alt = "Reference frame at " + time.toFixed(1) + " seconds";
+
+      const caption = document.createElement("div");
+      caption.className = "muted";
+      caption.textContent = time.toFixed(1) + " sec";
+
+      tile.append(image,caption);
+      referenceFrames.append(tile);
+    }
+
+    referenceInfo.textContent +=
+      " · " + times.length + " sample frames extracted.";
+
+  } catch(error) {
+    referenceInfo.textContent =
+      "Frame extraction failed: " + error.message;
+
+  } finally {
+    extractButton.disabled = false;
+    extractButton.textContent = "Extract sample frames";
+    referencePreview.pause();
+  }
 });
 
 </script>
-
 </body>
 </html>
